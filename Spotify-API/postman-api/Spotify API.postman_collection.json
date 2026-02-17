@@ -1,0 +1,1782 @@
+{
+  "info": {
+    "_postman_id": "940077a1-407a-4367-938d-b68a13869024",
+    "name": "Spotify API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "45351647"
+  },
+  "item": [
+    {
+      "name": "1) Usuarios (CRUD)",
+      "item": [
+        {
+          "name": "GET /usuarios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{prod_host}}/usuarios",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /usuarios",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"juan_doe\",\n  \"password\": \"Secreta123!\",\n  \"email\": \"juan.doe@example.com\",\n  \"genero\": \"M\",\n  \"fechaNacimiento\": \"1995-05-10\",\n  \"pais\": \"ES\",\n  \"codigoPostal\": \"28001\"\n}"
+            },
+            "url": {
+              "raw": "{{prod_host}}/usuarios",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /usuarios/{userId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{prod_host}}/usuarios/{{userId}}",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /usuarios/{userId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"juan.nuevo@example.com\",\n  \"pais\": \"FR\",\n  \"codigoPostal\": \"75001\"\n}"
+            },
+            "url": {
+              "raw": "{{prod_host}}/usuarios/{{userId}}",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /usuarios/{userId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{prod_host}}/usuarios/{{newUser}}",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{newUser}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "2) Plan / Premium / Pagos",
+      "item": [
+        {
+          "name": "GET /usuarios/{userId}/plan",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"juan.nuevo@example.com\",\n  \"pais\": \"FR\",\n  \"codigoPostal\": \"75001\"\n}"
+            },
+            "url": {
+              "raw": "{{prod_host}}/usuarios/{{userId}}/plan",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{userId}}",
+                "plan"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /usuarios/{userId}/premium",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"formaPagoId\": 1,\n  \"suscripcionInicial\": true\n}"
+            },
+            "url": {
+              "raw": "{{prod_host}}/usuarios/{{userId}}/premium",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{userId}}",
+                "premium"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /usuarios/{userId}/pagos",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"juan_doe\",\n  \"password\": \"Secreta123!\",\n  \"email\": \"juan.doe@example.com\",\n  \"genero\": \"M\",\n  \"fechaNacimiento\": \"1995-05-10\",\n  \"pais\": \"ES\",\n  \"codigoPostal\": \"28001\"\n}"
+            },
+            "url": {
+              "raw": "{{prod_host}}/usuarios/{{userId}}/pagos",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{userId}}",
+                "pagos"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /suscripciones/{suscripcionesId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{prod_host}}/suscripciones/{{suscripcionesId}}",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "suscripciones",
+                "{{suscripcionesId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "3) Configuración",
+      "item": [
+        {
+          "name": "GET /usuarios/{userId}/configuracion",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"juan.nuevo@example.com\",\n  \"pais\": \"FR\",\n  \"codigoPostal\": \"75001\"\n}"
+            },
+            "url": {
+              "raw": "{{prod_host}}/usuarios/{{userId}}/configuracion",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{userId}}",
+                "configuracion"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /usuarios/{userId}/configuracion",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"autoplay\": 1,\n  \"ajuste\": 1,\n  \"normalizacion\": 1,\n  \"idiomaId\": 1,\n  \"calidadId\": 2,\n  \"tipoDescargaId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{prod_host}}/usuarios/{{userId}}/configuracion",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{userId}}",
+                "configuracion"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "4) Playlists propias",
+      "item": [
+        {
+          "name": "GET /usuarios/{userId}/playlists",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{prod_host}}/usuarios/{{userId}}/playlists",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{userId}}",
+                "playlists"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /usuarios/{userId}/playlists",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Mis temazos\",\n  \"patrocinada\": 0\n}"
+            },
+            "url": {
+              "raw": "{{prod_host}}/usuarios/{{userId}}/playlists",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{userId}}",
+                "playlists"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /playlists/{playlistId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{prod_host}}/playlists/{{playlistId}}",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "playlists",
+                "{{playlistId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET /playlists/{playlistId}/canciones",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{prod_host}}/playlists/{{playlistId}}/canciones",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "playlists",
+                "{{playlistId}}",
+                "canciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /playlists/{playlistId}/canciones",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 201', () => pm.response.to.have.status(201));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cancionId\": 123,\n  \"usuarioId\": 5\n}"
+            },
+            "url": {
+              "raw": "{{prod_host}}/playlists/{{playlistId}}/canciones",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "playlists",
+                "{{playlistId}}",
+                "canciones"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /playlists/{playlistId}/canciones/{cancionId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{prod_host}}/playlists/{{playlistId}}/canciones/{{cancionId}}",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "playlists",
+                "{{playlistId}}",
+                "canciones",
+                "{{cancionId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "5) Follow / Unfollow",
+      "item": [
+        {
+          "name": "Playlists",
+          "item": [
+            {
+              "name": "GET /usuarios/{userId}/playlists-seguidas",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "protocolProfileBehavior": {
+                "disableBodyPruning": true
+              },
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"cancionId\": 123,\n  \"usuarioId\": 5\n}"
+                },
+                "url": {
+                  "raw": "{{prod_host}}/usuarios/{{userId}}/playlists-seguidas",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{userId}}",
+                    "playlists-seguidas"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "PUT /usuarios/{userId}/playlists-seguidas/{playlistId}",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                },
+                "url": {
+                  "raw": "{{prod_host}}/usuarios/{{userId}}/playlists-seguidas/{{playlistId}}",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{userId}}",
+                    "playlists-seguidas",
+                    "{{playlistId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DELETE /usuarios/{userId}/playlists-seguidas/{playlistId}",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": ""
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Artistas",
+          "item": [
+            {
+              "name": "GET /usuarios/{userId}/artistas-seguidos",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/usuarios/{{userId}}/artistas-seguidas",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{userId}}",
+                    "artistas-seguidas"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "PUT /usuarios/{userId}/artistas-seguidos/{artistaId}",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                },
+                "url": {
+                  "raw": "{{prod_host}}/usuarios/{{userId}}/artistas-seguidos/{{artistaId}}",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{userId}}",
+                    "artistas-seguidos",
+                    "{{artistaId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DELETE /usuarios/{userId}/artistas-seguidos/{artistaId}",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/usuarios/{{userId}}/artistas-seguidos/{{artistaId}}",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{userId}}",
+                    "artistas-seguidos",
+                    "{{artistaId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Álbumes",
+          "item": [
+            {
+              "name": "GET /usuarios/{userId}/albums-seguidos",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/usuarios/{{userId}}/albums-seguidos",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{userId}}",
+                    "albums-seguidos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "PUT /usuarios/{userId}/albums-seguidos/{albumId}",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                },
+                "url": {
+                  "raw": "{{prod_host}}/usuarios/{{userId}}/albums-seguidos/{{albumId}}",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{userId}}",
+                    "albums-seguidos",
+                    "{{albumId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DELETE /usuarios/{userId}/albums-seguidos/{albumId}",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/usuarios/{{userId}}/albums-seguidos/{{albumId}}",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{userId}}",
+                    "albums-seguidos",
+                    "{{albumId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Podcasts",
+          "item": [
+            {
+              "name": "GET /usuarios/{userId}/podcasts-seguidos",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/usuarios/{{userId}}/podcasts-seguidos",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{userId}}",
+                    "podcasts-seguidos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "PUT /usuarios/{userId}/podcasts-seguidos/{podcastId}",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{}"
+                },
+                "url": {
+                  "raw": "{{prod_host}}/usuarios/{{userId}}/podcasts-seguidos/{{podcastId}}",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{userId}}",
+                    "podcasts-seguidos",
+                    "{{podcastId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "DELETE /usuarios/{userId}/podcasts-seguidos/{podcastId}",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/usuarios/{{userId}}/podcasts-seguidos/{{podcastId}}",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "usuarios",
+                    "{{userId}}",
+                    "podcasts-seguidos",
+                    "{{podcastId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6) Canciones guardadas",
+      "item": [
+        {
+          "name": "GET /usuarios/{userId}/canciones-guardadas",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{prod_host}}/usuarios/{{userId}}/canciones-guardadas",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{userId}}",
+                "canciones-guardadas"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /usuarios/{userId}/canciones-guardadas/{cancionId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{prod_host}}/usuarios/{{userId}}/canciones-guardadas/{{cancionId}}",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{userId}}",
+                "canciones-guardadas",
+                "{{cancionId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /usuarios/{userId}/canciones-guardadas/{cancionId}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status 204', () => pm.response.to.have.status(204));"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{prod_host}}/usuarios/{{userId}}/canciones-guardadas/{{cancionId}}",
+              "host": [
+                "{{prod_host}}"
+              ],
+              "path": [
+                "usuarios",
+                "{{userId}}",
+                "canciones-guardadas",
+                "{{cancionId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "7) Catálogo",
+      "item": [
+        {
+          "name": "Canciones",
+          "item": [
+            {
+              "name": "GET /canciones",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/canciones",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "canciones"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET /canciones/{cancionId}",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/canciones/{{cancionId}}",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "canciones",
+                    "{{cancionId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Artistas",
+          "item": [
+            {
+              "name": "GET /artistas",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/artistas",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "artistas"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET /artistas/{artistaId}",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/artistas/{{artistaId}}",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "artistas",
+                    "{{artistaId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET /artistas/{artistaId}/albums",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/artistas/{{artistaId}}/albums",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "artistas",
+                    "{{artistaId}}",
+                    "albums"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET /artistas/{artistaId}/canciones",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/artistas/{{artistaId}}/canciones",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "artistas",
+                    "{{artistaId}}",
+                    "canciones"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Álbumes",
+          "item": [
+            {
+              "name": "GET /albums",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/albums",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "albums"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET /albums/{albumId}",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/albums/{{albumId}}",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "albums",
+                    "{{albumId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET /albums/{albumId}/canciones",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/albums/{{albumId}}/canciones",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "albums",
+                    "{{albumId}}",
+                    "canciones"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Podcasts",
+          "item": [
+            {
+              "name": "GET /podcasts",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/podcasts",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "podcasts"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET /podcasts/{podcastId}",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/podcasts/{{podcastId}}",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "podcasts",
+                    "{{podcastId}}"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET /podcasts/{podcastId}/capitulos",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/podcasts/{{podcastId}}/capitulos",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "podcasts",
+                    "{{podcastId}}",
+                    "capitulos"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET /capitulos/{capituloId}",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/capitulos/{{capituloId}}",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "capitulos",
+                    "{{capituloId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        },
+        {
+          "name": "Playlists",
+          "item": [
+            {
+              "name": "GET /playlists",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/playlists",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "playlists"
+                  ]
+                }
+              },
+              "response": []
+            },
+            {
+              "name": "GET /playlists/{playlistId}",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "exec": [
+                      "pm.test('Status 200', () => pm.response.to.have.status(200));"
+                    ],
+                    "type": "text/javascript",
+                    "packages": {},
+                    "requests": {}
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{prod_host}}/playlists/{{playlistId}}",
+                  "host": [
+                    "{{prod_host}}"
+                  ],
+                  "path": [
+                    "playlists",
+                    "{{playlistId}}"
+                  ]
+                }
+              },
+              "response": []
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "prod_host",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "userId",
+      "value": "1"
+    },
+    {
+      "key": "playlistId",
+      "value": "10"
+    },
+    {
+      "key": "cancionId",
+      "value": "123"
+    },
+    {
+      "key": "artistaId",
+      "value": "5"
+    },
+    {
+      "key": "albumId",
+      "value": "8"
+    },
+    {
+      "key": "podcastId",
+      "value": "7"
+    },
+    {
+      "key": "suscripcionesId",
+      "value": "1"
+    },
+    {
+      "key": "capituloId",
+      "value": "1"
+    },
+    {
+      "key": "newUser",
+      "value": "108"
+    }
+  ]
+}

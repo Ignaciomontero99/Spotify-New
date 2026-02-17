@@ -1,0 +1,199 @@
+# Usuarios
+users:
+  path: /usuarios
+  controller: App\Controller\UserController::users
+  methods: [ GET, POST ]
+
+userSingle:
+  path: /usuarios/{userId}
+  controller: App\Controller\UserController::userInfo
+  methods: [ GET, PUT, DELETE ]
+
+# Plan de usuario: Free/Premium/Suscripción/Pagos
+consultarPlan:
+  path: /usuarios/{userId}/plan
+  controller: App\Controller\UserController::consultaPlan
+  methods: [ GET ]
+
+# Activar premium/renovar
+activatePremium:
+  path: /usuarios/{userId}/premium
+  controller: App\Controller\UserController::enablePremium
+  methods: [ POST ]
+
+# Pagos
+paymentUsuario:
+  path: /usuarios/{userId}/pagos
+  controller: App\Controller\UserController::paymentUser
+  methods: [ GET ]
+
+newSuscripcion:
+  path: /suscripciones/{id}
+  controller: App\Controller\UserController::subscriptionInfo
+  methods: [ GET ]
+
+# Configuración de usuario
+configuration:
+  path: /usuarios/{userId}/configuracion
+  controller: App\Controller\UserController::configurationUser
+  methods: [ GET, PUT ]
+
+# Playlist ( propias, gestión y contenido )
+playlists:
+  path: /usuarios/{userId}/playlists
+  controller: App\Controller\PlaylistController::playlists
+  methods: [ GET, POST ]
+
+# Detalles playlist
+playlist:
+  path: /playlists/{playlistId}
+  controller: App\Controller\PlaylistController::playlistInfo
+  methods: [ GET ]
+
+# Canciones de playlist
+songOnPlaylist:
+  path: /playlists/{playlistId}/canciones
+  controller: App\Controller\PlaylistController::songPlaylist
+  methods: [ GET, POST ]
+
+songOnPlaylistDelete:
+  path: /playlists/{playlistId}/canciones/{cancionId}
+  controller: App\Controller\PlaylistController::playlistDeleteSong
+  methods: [ DELETE ]
+
+# "Seguir" álbumes, artistas, podcasts, playlists
+# Playlists
+playlistFollowList:
+  path: /usuarios/{userId}/playlists-seguidas
+  controller: App\Controller\PlaylistController::playlistFollow
+  methods: [ GET ]
+
+playlistFollowDeleteOrUpdate:
+  path: /usuarios/{userId}/playlists-seguidas/{playlistId}
+  controller: App\Controller\PlaylistController::followOrDeletePlaylist
+  methods: [ PUT, DELETE ]
+
+# Artistas
+artistFollowList:
+  path: /usuarios/{userId}/artistas-seguidos
+  controller: App\Controller\ArtistController::artistFollow
+  methods: [ GET ]
+
+artistFollowDeleteOrUpdate:
+  path: /usuarios/{userId}/artistas-seguidos/{artistaId}
+  controller: App\Controller\ArtistController::followOrDeleteArtist
+  methods: [ PUT, DELETE ]
+
+# Álbumes
+albumFollowList:
+  path: /usuarios/{userId}/albums-seguidos
+  controller: App\Controller\AlbumController::albumFollow
+  methods: [ GET ]
+
+albumFollowDeleteOrUpdate:
+  path: /usuarios/{userId}/albums-seguidos/{albumId}
+  controller: App\Controller\AlbumController::followOrDeleteAlbum
+  methods: [ PUT, DELETE ]
+
+# Podcasts
+podcastFollowList:
+  path: /usuarios/{userId}/podcasts-seguidos
+  controller: App\Controller\PodcastsController::podcastFollow
+  methods: [ GET ]
+
+podcastFollowDeleteOrUpdate:
+  path: /usuarios/{userId}/podcasts-seguidos/{podcastId}
+  controller: App\Controller\PodcastsController::followOrDeletePodcast
+  methods: [ PUT, DELETE ]
+
+# Canciones guardadas
+savedSongs:
+  path: /usuarios/{userId}/canciones-guardadas
+  controller: App\Controller\UserController::savedSongs
+  methods: [ GET ]
+
+updateOrDeleteSavedSong:
+  path: /usuarios/{userId}/canciones-guardadas/{cancionId}
+  controller: App\Controller\UserController::updateOrDeleteSavedSong
+  methods: [ PUT, DELETE ]
+
+# Catalogo
+# Canciones
+songs:
+  path: /canciones
+  controller: App\Controller\SongController::songs
+  methods: [ GET ]
+
+songSingle:
+  path: /canciones/{cancionId}
+  controller: App\Controller\SongController::songInfo
+  methods: [ GET ]
+
+# Artistas
+artists:
+  path: /artistas
+  controller: App\Controller\ArtistController::artists
+  methods: [ GET ]
+
+artistInfo:
+  path: /artistas/{artistaId}
+  controller: App\Controller\ArtistController::artistInfo
+  methods: [ GET ]
+
+artistsAlbums:
+  path: /artistas/{artistaId}/albums
+  controller: App\Controller\ArtistController::artistsAlbums
+  methods: [ GET ]
+
+artistsSongs:
+  path: /artistas/{artistaId}/canciones
+  controller: App\Controller\ArtistController::artistsSongs
+  methods: [ GET ]
+
+# Álbumes
+albumsList:
+  path: /albums
+  controller: App\Controller\AlbumController::albumsList
+  methods: [ GET ]
+
+albumInfo:
+  path: /albums/{albumId}
+  controller: App\Controller\AlbumController::albumInfo
+  methods: [ GET ]
+
+albumSongs:
+  path: /albums/{albumId}/canciones
+  controller: App\Controller\AlbumController::albumSongs
+  methods: [ GET ]
+
+# Podcasts / Capitulos
+podcasts:
+  path: /podcasts
+  controller: App\Controller\PodcastsController::podcastsList
+  methods: [ GET ]
+
+podcastInfo:
+  path: /podcasts/{podcastId}
+  controller: App\Controller\PodcastsController::podcastInfo
+  methods: [ GET ]
+
+podcastsChapter:
+  path: /podcasts/{podcastId}/capitulos
+  controller: App\Controller\PodcastsController::podcastsChapter
+  methods: [ GET ]
+
+chapterInfo:
+  path: /capitulos/{capituloId}
+  controller: App\Controller\PodcastsController::chapterList
+  methods: [ GET ]
+
+# Playlist públicas / compartidas (NO LO ENTIENDO, que diferencia hay entre estas y las otras realizadas)
+playlistsDelete:
+  path: /playlists
+  controller: App\Controller\PlaylistController::playlistDelete
+  methods: [ GET ]
+
+playlist-shared:
+  path: /playlists/{playlistId}
+  controller: App\Controller\PlaylistController::playlistShared
+  methods: [ GET ]
