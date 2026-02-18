@@ -32,7 +32,6 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
 
             return false;
         }
-
         set({ status: 'authenticated', token: token, user: user });
 
         await SecureStorage.setItem('token', token)
@@ -55,7 +54,6 @@ export const useAuthStore = create<AuthState>()((set, get) => ({
 
         get().changeStatus(resp?.token, resp?.user);
     },
-
 
     logout: async () => {
         await SecureStorage.deleteItem('token');

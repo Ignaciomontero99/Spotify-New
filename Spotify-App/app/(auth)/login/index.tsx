@@ -69,7 +69,7 @@ const LoginScreen = () => {
         // Reset form
         setForm({ email: '', password: '' })
         setErrors({ email: '', password: '' })
-        router.replace('/')
+        router.replace('/(drawer)/(tabs)/home');
         return
       }
 
